@@ -1,0 +1,200 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Oriental Pets Clinic design system.
+ * Warm marigold + deep maroon duo, soft pink & mint accents, cream canvas.
+ * All colors in oklch. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 28px);
+  --radius-4xl: calc(var(--radius) + 44px);
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-mint: var(--mint);
+  --color-mint-foreground: var(--mint-foreground);
+  --color-cream: var(--cream);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --shadow-soft: 0 18px 40px -24px oklch(0.32 0.09 250 / 0.28);
+  --shadow-lift: 0 28px 60px -28px oklch(0.3 0.09 250 / 0.38);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-caret: caret 1s steps(1, end) infinite;
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --background: oklch(0.995 0.003 240);
+  --foreground: oklch(0.28 0.075 255);
+  --cream: oklch(0.968 0.014 230);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.075 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.075 255);
+
+  /* cyan */
+  --primary: oklch(0.74 0.11 220);
+  --primary-foreground: oklch(0.24 0.08 258);
+
+  /* deep navy */
+  --secondary: oklch(0.32 0.085 258);
+  --secondary-foreground: oklch(0.98 0.005 230);
+
+  --muted: oklch(0.955 0.012 235);
+  --muted-foreground: oklch(0.5 0.04 250);
+
+  /* light cyan */
+  --accent: oklch(0.9 0.05 215);
+  --accent-foreground: oklch(0.28 0.08 258);
+
+  /* pale cyan */
+  --mint: oklch(0.93 0.04 210);
+  --mint-foreground: oklch(0.3 0.08 255);
+
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.98 0.005 230);
+
+  --border: oklch(0.9 0.018 235);
+  --input: oklch(0.9 0.018 235);
+  --ring: oklch(0.74 0.11 220);
+
+  --gradient-warm: linear-gradient(135deg, var(--primary), var(--accent));
+  --gradient-band: linear-gradient(120deg, var(--secondary), oklch(0.45 0.1 232));
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+@utility warm-band {
+  background-image: var(--gradient-band);
+}
+
+@utility warm-glow {
+  background-image: var(--gradient-warm);
+}
+
+@utility reveal {
+  opacity: 0;
+  &.is-visible {
+    animation: var(--animate-fade-up);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
